@@ -67,6 +67,8 @@ struct TideClockTests {
     }
 }
 
+/// The fades are constants of the views they belong to, which live on the main actor.
+@MainActor
 struct TideTimingTests {
     /// Half as long again as the first spec's 3 and 4 seconds (#235).
     @Test func fadesInLikeABulbWarmingUp() {
