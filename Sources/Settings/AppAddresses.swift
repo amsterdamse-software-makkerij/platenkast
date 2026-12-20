@@ -7,5 +7,5 @@ enum AppAddresses {
     static let site = "https://amsterdamse-software-makkerij.github.io/platenkast/"
     static let privacyPolicy = site + "privacy.html"
     static let support = site + "support.html"
-    static let supportEmail = "support.vinyl.for.appletv@gmail.com"
+    static let supportEmail = "plattenkast.support@gmail.com"
 }
