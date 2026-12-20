@@ -1,4 +1,4 @@
-name: VinylArt
+name: Platenkast
 
 options:
   deploymentTarget:
@@ -22,7 +22,7 @@ packages:
     exactVersion: "12.9.0"
 
 targets:
-  VinylArt:
+  Platenkast:
     type: application
     platform: tvOS
     sources:
@@ -32,10 +32,10 @@ targets:
           - "**/*.example.swift"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.VinylArt
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.Platenkast
         TARGETED_DEVICE_FAMILY: "3"
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: "VinylArt"
+        INFOPLIST_KEY_CFBundleDisplayName: "Platenkast"
         INFOPLIST_KEY_UIUserInterfaceStyle: Dark
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         ASSETCATALOG_COMPILER_APPICON_NAME: App Icon & Top Shelf Image
@@ -64,18 +64,18 @@ targets:
       # its normal path. Remove this line only together with that warning.
       - sdk: AppIntents.framework
 
-  VinylArtTests:
+  PlatenkastTests:
     type: bundle.unit-test
     platform: tvOS
     sources:
       - path: Tests
     dependencies:
-      - target: VinylArt
+      - target: Platenkast
       # Same reason as the app target: Xcode runs the App Intents extractor here too.
       - sdk: AppIntents.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.VinylArtTests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.PlatenkastTests
         GENERATE_INFOPLIST_FILE: YES
 
 # Explicit shared scheme so Xcode's UI has something to pick. Without this
@@ -84,17 +84,17 @@ targets:
 # Xcode UI shows "no schemes to build for" even though xcodebuild on CLI
 # can still resolve the target by name.
 schemes:
-  VinylArt:
+  Platenkast:
     build:
       targets:
-        VinylArt: all
-        VinylArtTests: [test]
+        Platenkast: all
+        PlatenkastTests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
-        - VinylArtTests
+        - PlatenkastTests
     profile:
       config: Release
     analyze:

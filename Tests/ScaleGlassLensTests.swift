@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct ScaleGlassLensTests {
     @Test func ticksAreCentrePitchApartAtTheNeedleAndEdgePitchAtTheEdges() {

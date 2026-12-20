@@ -230,7 +230,7 @@ struct SettingsView: View {
         case .signOut:
             SettingsNamePreview(eyebrow: "SIGNED IN AS", name: accountName)
         case .about:
-            SettingsNamePreview(eyebrow: AppVersion.current.uppercased(), name: "VinylArt")
+            SettingsNamePreview(eyebrow: AppVersion.current.uppercased(), name: "Platenkast")
         }
     }
 

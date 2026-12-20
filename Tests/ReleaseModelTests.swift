@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 private func basicInformation(formats: [String] = ["Vinyl"], artists: [String] = ["Artist"]) throws -> BasicInformation {
     let object: [String: Any] = [

@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct AppVersionTests {
     @Test func showsTheVersionAndTheBuild() {

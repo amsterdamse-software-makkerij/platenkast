@@ -44,7 +44,7 @@ private struct WelcomeView: View {
 
     var body: some View {
         VStack(spacing: 40) {
-            Text("VinylArt")
+            Text("Platenkast")
                 .font(.system(size: 80, weight: .light, design: .serif))
                 .foregroundStyle(.white)
             Text("Display your Discogs vinyl collection\non the big screen.")

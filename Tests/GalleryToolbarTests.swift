@@ -1,5 +1,5 @@
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct GalleryToolbarTests {
     @Test func menuRowsReturnFocusToTheirControl() {

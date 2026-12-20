@@ -1,6 +1,6 @@
 import Testing
 import UIKit
-@testable import VinylArt
+@testable import Platenkast
 
 struct ThemeFontsTests {
     /// The six fixed-weight cuts the design needs, by PostScript name (spec 00).

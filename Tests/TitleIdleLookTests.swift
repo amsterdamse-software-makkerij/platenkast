@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct TitleIdleLookTests {
     /// Distances from the needle's light, from beside it to well past a long title's end.

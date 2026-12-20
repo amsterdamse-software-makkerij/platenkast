@@ -1,12 +1,12 @@
-# VinylArt
+# Platenkast
 
-VinylArt shows your Discogs record collection on an Apple TV. It plays no music: it is something to look at while a record plays on your turntable.
+Platenkast shows your Discogs record collection on an Apple TV. It plays no music: it is something to look at while a record plays on your turntable.
 
 ![The Gallery: a row of record covers, under a toolbar with Suggest, Sort, genre, layout and settings controls](docs/assets/screens/gallery.jpg)
 
 You sign in by scanning a QR code on the TV with your phone, then typing the code Discogs gives you into the TV. The app reads the vinyl in your collection and never changes anything on Discogs. Browse the covers in the Gallery, a row with the chosen record in the centre, or as a grid, sort them or filter them by genre, or let **Suggest** pick a record. Open a record to see its tracklist one side at a time, with credits. Swipe up and the cover stands on its own, ringed by a halo in its colours; the screensaver stays off while the halo shows.
 
-[Website](https://amsterdamse-software-makkerij.github.io/vinylart/) · [Guide](https://amsterdamse-software-makkerij.github.io/vinylart/how-to-use.html) · [Support](https://amsterdamse-software-makkerij.github.io/vinylart/support.html) · [Privacy](https://amsterdamse-software-makkerij.github.io/vinylart/privacy.html)
+[Website](https://amsterdamse-software-makkerij.github.io/platenkast/) · [Guide](https://amsterdamse-software-makkerij.github.io/platenkast/how-to-use.html) · [Support](https://amsterdamse-software-makkerij.github.io/platenkast/support.html) · [Privacy](https://amsterdamse-software-makkerij.github.io/platenkast/privacy.html)
 
 The app is not on the App Store yet.
 
@@ -31,7 +31,7 @@ You need Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 3. Generate the Xcode project and open it:
    ```sh
    xcodegen generate
-   open VinylArt.xcodeproj
+   open Platenkast.xcodeproj
    ```
    The project is generated from `project.yml` and isn’t committed. Run
    `xcodegen generate` again after editing `project.yml` or adding files.
@@ -42,7 +42,7 @@ You need Xcode 26 or later and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 
 ```sh
 xcodegen generate
-xcodebuild test -scheme VinylArt -destination 'platform=tvOS Simulator,name=Apple TV'
+xcodebuild test -scheme Platenkast -destination 'platform=tvOS Simulator,name=Apple TV'
 ```
 
 Any tvOS simulator will do; `xcrun simctl list devices tvOS` lists the ones you have.
