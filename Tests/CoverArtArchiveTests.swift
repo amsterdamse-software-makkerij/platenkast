@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 @Suite(.serialized)
 struct CoverArtArchiveTests {

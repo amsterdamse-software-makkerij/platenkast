@@ -1,5 +1,5 @@
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct SettingsMarkupTests {
     typealias Run = SettingsMarkup.Run

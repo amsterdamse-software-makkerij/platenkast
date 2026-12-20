@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 private func flat(_ r: Double, _ g: Double, _ b: Double) -> [RGB] {
     [RGB](repeating: RGB(r: r, g: g, b: b), count: CoverChoice.thumbnailSide * CoverChoice.thumbnailSide)

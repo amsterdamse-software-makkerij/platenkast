@@ -1,7 +1,7 @@
 import Foundation
 import SwiftData
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 /// Finds the test bundle, where the fixture store is.
 private final class BundleMarker {}

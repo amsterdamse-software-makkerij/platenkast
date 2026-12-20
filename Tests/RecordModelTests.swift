@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 private func makeReleaseDetail(tracklist: [[String: Any]]) throws -> ReleaseDetail {
     let object: [String: Any] = ["id": 1, "title": "Album", "tracklist": tracklist]

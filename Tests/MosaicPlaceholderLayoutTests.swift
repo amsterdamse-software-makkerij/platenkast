@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct MosaicPlaceholderLayoutTests {
     /// Cover pitch on a 1920 pt wide screen with 7 columns and a 2 pt gutter.

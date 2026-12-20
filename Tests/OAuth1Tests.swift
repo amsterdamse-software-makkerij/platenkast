@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct OAuth1Tests {
     private let credentials = OAuth1.Credentials(consumerKey: "key", consumerSecret: "secret")

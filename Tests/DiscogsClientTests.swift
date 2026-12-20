@@ -1,7 +1,7 @@
 import Foundation
 import os
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 @Suite(.serialized)
 struct DiscogsClientTests {

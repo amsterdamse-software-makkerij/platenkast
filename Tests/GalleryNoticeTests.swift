@@ -1,6 +1,6 @@
 import SwiftUI
 import Testing
-@testable import VinylArt
+@testable import Platenkast
 
 struct GalleryNoticeTests {
     @Test func leftAndRightOnTheCoversBrowse() {
