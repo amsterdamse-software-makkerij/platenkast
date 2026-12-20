@@ -4,7 +4,7 @@ options:
   deploymentTarget:
     tvOS: "18.0"
   developmentLanguage: en
-  bundleIdPrefix: com.andreisudarikov
+  bundleIdPrefix: io.github.amsterdamse-software-makkerij
   createIntermediateGroups: true
   generateEmptyDirectories: true
 
@@ -32,7 +32,7 @@ targets:
           - "**/*.example.swift"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.andreisudarikov.VinylArt
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.VinylArt
         TARGETED_DEVICE_FAMILY: "3"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "VinylArt"
@@ -75,7 +75,7 @@ targets:
       - sdk: AppIntents.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.andreisudarikov.VinylArtTests
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.amsterdamse-software-makkerij.VinylArtTests
         GENERATE_INFOPLIST_FILE: YES
 
 # Explicit shared scheme so Xcode's UI has something to pick. Without this
