@@ -1,7 +1,7 @@
 import Foundation
 import os
 import Testing
-@testable import VinylFlow
+@testable import VinylArt
 
 @Suite(.serialized)
 struct DiscogsClientTests {

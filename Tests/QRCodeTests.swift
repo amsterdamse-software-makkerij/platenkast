@@ -1,7 +1,7 @@
 import CoreImage
 import Testing
 import UIKit
-@testable import VinylFlow
+@testable import VinylArt
 
 struct QRCodeTests {
     @Test func encodesAuthorizeURLThatScansBack() throws {

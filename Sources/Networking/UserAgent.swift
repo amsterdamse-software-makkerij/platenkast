@@ -12,8 +12,8 @@ enum UserAgent {
     static func string(infoDictionary: [String: Any]?) -> String {
         let contact = AppAddresses.support
         if let version = infoDictionary?["CFBundleShortVersionString"] as? String, !version.isEmpty {
-            return "VinylFlow/\(version) ( \(contact) )"
+            return "VinylArt/\(version) ( \(contact) )"
         }
-        return "VinylFlow ( \(contact) )"
+        return "VinylArt ( \(contact) )"
     }
 }

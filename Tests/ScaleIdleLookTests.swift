@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylFlow
+@testable import VinylArt
 
 struct ScaleIdleLookTests {
     @Test func theTapeFadesOverTheOuterTenthWhenNothingStandsAtItsEnds() {
