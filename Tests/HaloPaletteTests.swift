@@ -1,6 +1,6 @@
 import Foundation
 import Testing
-@testable import VinylFlow
+@testable import VinylArt
 
 /// Expected values come from design-handoff/reference-python/halo_reference.py
 /// (`python3 halo_reference.py`). If a constant changes there, rerun it and

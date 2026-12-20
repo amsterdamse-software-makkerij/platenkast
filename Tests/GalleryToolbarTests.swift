@@ -1,5 +1,5 @@
 import Testing
-@testable import VinylFlow
+@testable import VinylArt
 
 struct GalleryToolbarTests {
     @Test func menuRowsReturnFocusToTheirControl() {

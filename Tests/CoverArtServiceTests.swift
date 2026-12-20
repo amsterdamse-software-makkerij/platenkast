@@ -3,7 +3,7 @@ import Nuke
 import os
 import SwiftData
 import Testing
-@testable import VinylFlow
+@testable import VinylArt
 
 @Suite(.serialized)
 struct CoverArtServiceTests {
