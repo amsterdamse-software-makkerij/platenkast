@@ -49,12 +49,17 @@ BAYER = (
 # Top Shelf: "Grooves"
 # --------------------------------------------------------------------------
 #
-# Lengths below are in the units of the design's mock-up, which drew the
-# picture 397 units tall (a 1280x720 home screen, the picture being its top
-# 55%). `unit` converts them to pixels.
+# Lengths below are in the units of the design's mock-up, a home screen drawn
+# 1280x720 with the dock's top edge 526 units down. tvOS 26 scales the wide
+# picture to the width of the screen, which puts its bottom edge exactly on the
+# dock's top edge (measured in the simulator: 2320x720 shown 1920x596 on a
+# 1080p screen), and mirrors it from there down. So the picture is the mock-up
+# from its top to the dock, 523 units tall at the screen's scale, and what it
+# holds in its lowest 37% comes back, blurred, behind and under the dock.
+# `unit` converts the mock-up's units to pixels.
 
-SHELF_DESIGN_HEIGHT = 397.0
-SHELF_CENTRE_Y = 60.0        # the record's centre, about 15% down
+SHELF_DESIGN_HEIGHT = 523.0
+SHELF_CENTRE_Y = 60.0        # the record's centre
 GROOVE_PITCH = 10.0          # one groove every 10 units ...
 GROOVE_WIDTH = 1.0           # ... 1 unit wide,
 GROOVE_ALPHA = 0.055         # white at 5.5%
@@ -68,13 +73,17 @@ SHEEN_WEDGES = (
     (200.0, 222.0, 248.0, 0.16),
     (330.0, 350.0, 375.0, 0.10),
 )
-LABEL_RADIUS = 170.0         # 43% of the picture's height
+LABEL_RADIUS = 170.0
 SPINDLE_RADIUS = 11.0
 HALO_INNER, HALO_OUTER = 180.0, 182.0   # the thin ring outside the label
 HALO_ALPHA = 0.28
-# The grooves and the sheen fade out between these fractions of the height;
-# below FADE_END the picture is exactly GROUND.
-FADE_START, FADE_END = 0.64, 0.90
+# The grooves fade out between these fractions of the height; below FADE_END
+# the picture is exactly GROUND. Blurred, the grooves in the mirrored part
+# cannot be told from the ground.
+FADE_START, FADE_END = 300.0 / SHELF_DESIGN_HEIGHT, 0.90
+# The sheen is bright enough to show in the mirror, so it goes sooner: it is
+# gone above the rows that are mirrored under the dock (62% of the height down).
+SHEEN_FADE_START, SHEEN_FADE_END = 0.40, 0.63
 
 
 def smoothstep(t):
@@ -87,6 +96,7 @@ def top_shelf(width, height):
     unit = height / SHELF_DESIGN_HEIGHT
     cx, cy = width / 2.0, SHELF_CENTRE_Y * unit
     assert (SHELF_CENTRE_Y + HALO_OUTER) / SHELF_DESIGN_HEIGHT < FADE_START
+    assert SHEEN_FADE_END < FADE_END
 
     ground_row = bytes(GROUND) * width
     rows = []
@@ -102,6 +112,7 @@ def top_shelf(width, height):
         if keep <= 0.0:
             rows.append(ground_row)
             continue
+        sheen_keep = 1.0 - smoothstep((((y + 0.5) / height) - SHEEN_FADE_START) / (SHEEN_FADE_END - SHEEN_FADE_START))
         row = bytearray(ground_row)
         dy = y + 0.5 - cy
         dither = BAYER[y & 3]
@@ -127,7 +138,7 @@ def top_shelf(width, height):
                 for start, peak, end, strength in SHEEN_WEDGES:
                     t = angle if angle >= start else angle + 360.0
                     if start < t < end:
-                        a = strength * ((t - start) / (peak - start) if t < peak else (end - t) / (end - peak))
+                        a = sheen_keep * strength * ((t - start) / (peak - start) if t < peak else (end - t) / (end - peak))
                         cr += (SHEEN[0] - cr) * a
                         cg += (SHEEN[1] - cg) * a
                         cb += (SHEEN[2] - cb) * a
