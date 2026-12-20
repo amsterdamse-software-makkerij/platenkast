@@ -30,8 +30,8 @@ struct MosaicGridView: View {
     /// The filter in force, for the chip: a genre and, with it, a style.
     var filterGenre: String?
     var filterStyle: String?
-    /// The toolbar is on screen: the dark fade is drawn under it and the
-    /// filter chip is hidden.
+    /// The toolbar is on screen: the dark fade is drawn under it, and the
+    /// filter chip and the card are hidden.
     var toolbarShown = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -170,14 +170,19 @@ struct MosaicGridView: View {
 
     /// The yolk card: the sleeve at 1.18 times its size with its title and
     /// artist beneath. It is centred on its cell and moved inward where it
-    /// would leave the safe area. Idle turns it dark.
+    /// would leave the safe area. Idle turns it dark. While focus is on the
+    /// toolbar it is away, and it comes back on the same sleeve: the wall
+    /// keeps its place.
     @ViewBuilder
     private func card(_ grid: GridMeasures) -> some View {
         if let release = current {
             let frame = grid.cardFrame(index: index, topRow: topRow)
+            let shown = GridLook.cardIsShown(toolbarShown: toolbarShown, wallFocused: focused)
             GridCard(release: release, idle: idle)
                 .frame(width: frame.width, height: frame.height)
                 .position(x: frame.midX, y: frame.midY)
+                .opacity(shown ? 1 : 0)
+                .animation(.easeInOut(duration: GridLook.toolbarFade), value: shown)
                 .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.85), value: index)
                 .animation(reduceMotion ? nil : .easeInOut(duration: GridLook.rowGlide), value: topRow)
         }
@@ -431,6 +436,15 @@ enum GridLook {
     /// The wall's focus target starts here, clear of the toolbar's row.
     static let focusTop: CGFloat = 170
     static let toolbarFade: TimeInterval = 0.25
+
+    /// The card marks the sleeve in focus, so it is away while focus is on
+    /// the toolbar: the toolbar is on screen and the wall has no focus. The
+    /// toolbar is on screen a moment before it takes focus and a moment
+    /// after it gives it back, and through both the wall has the focus and
+    /// keeps its card.
+    static func cardIsShown(toolbarShown: Bool, wallFocused: Bool) -> Bool {
+        !toolbarShown || wallFocused
+    }
 
     /// The scale sits where the Gallery's does.
     static let scaleTop: CGFloat = 944

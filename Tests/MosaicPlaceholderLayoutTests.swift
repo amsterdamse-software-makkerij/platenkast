@@ -122,4 +122,16 @@ struct GridMeasuresTests {
         #expect(abs(middle.midX - cell.midX) < 0.001)
         #expect(abs(middle.minY + 10 + 161 - cell.midY) < 0.001)
     }
+
+    @Test func theCardIsAwayWhileFocusIsOnTheToolbar() {
+        // Browsing the wall.
+        #expect(GridLook.cardIsShown(toolbarShown: false, wallFocused: true))
+        // Focus on the toolbar, or in one of its menus.
+        #expect(!GridLook.cardIsShown(toolbarShown: true, wallFocused: false))
+        // The toolbar has been called and has not taken the focus yet, or
+        // has just given it back and is fading out.
+        #expect(GridLook.cardIsShown(toolbarShown: true, wallFocused: true))
+        // A record or Settings is over the wall: the card is there on return.
+        #expect(GridLook.cardIsShown(toolbarShown: false, wallFocused: false))
+    }
 }
