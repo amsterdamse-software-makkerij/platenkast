@@ -6,7 +6,7 @@ VinylArt shows your Discogs record collection on an Apple TV. It plays no music:
 
 You sign in by scanning a QR code on the TV with your phone, then typing the code Discogs gives you into the TV. The app reads the vinyl in your collection and never changes anything on Discogs. Browse the covers in the Gallery, a row with the chosen record in the centre, or as a grid, sort them or filter them by genre, or let **Suggest** pick a record. Open a record to see its tracklist one side at a time, with credits. Swipe up and the cover stands on its own, ringed by a halo in its colours; the screensaver stays off while the halo shows.
 
-[Website](https://andreisudarikov19.github.io/vinyl-art-apple-tv/) · [Guide](https://andreisudarikov19.github.io/vinyl-art-apple-tv/how-to-use.html) · [Support](https://andreisudarikov19.github.io/vinyl-art-apple-tv/support.html) · [Privacy](https://andreisudarikov19.github.io/vinyl-art-apple-tv/privacy.html)
+[Website](https://amsterdamse-software-makkerij.github.io/vinylart/) · [Guide](https://amsterdamse-software-makkerij.github.io/vinylart/how-to-use.html) · [Support](https://amsterdamse-software-makkerij.github.io/vinylart/support.html) · [Privacy](https://amsterdamse-software-makkerij.github.io/vinylart/privacy.html)
 
 The app is not on the App Store yet.
 
