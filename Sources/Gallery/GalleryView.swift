@@ -74,7 +74,16 @@ struct GalleryView: View {
                     .disabled(menu != nil)
                     .onExitCommand(perform: releases.isEmpty ? nil : { callToolbar() })
                 toolbar
-                    .opacity(toolbarIsShown ? 1 : 0)
+                    // Away, the toolbar takes no focus, and that is said
+                    // outright. `opacity(0)` kept focus off it as well, but
+                    // once it had been at zero SwiftUI no longer moved focus
+                    // to it from code, though it was back on screen (#239).
+                    // So the fade is only drawn.
+                    .disabled(!toolbarIsShown)
+                    .accessibilityHidden(!toolbarIsShown)
+                    .visualEffect { [shown = toolbarIsShown] content, _ in
+                        content.opacity(shown ? 1 : 0)
+                    }
                     .animation(.easeInOut(duration: toolbarFadeTime), value: toolbarIsShown)
             }
             .navigationDestination(item: $selected) { release in
@@ -108,8 +117,8 @@ struct GalleryView: View {
             } else {
                 // Focus has left the toolbar: in the Grid it goes away again,
                 // but not at once. Between two of its controls focus is
-                // nowhere for an instant, and a toolbar that turned
-                // transparent in that instant would refuse the focus.
+                // nowhere for an instant, and a toolbar that went away in
+                // that instant would refuse the focus.
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(250))
                     if toolbarFocus == nil { toolbarCalled = false }
@@ -140,15 +149,17 @@ struct GalleryView: View {
     }
 
     /// Moves focus to the toolbar, on the control used last or on `stop`.
-    /// In the Grid the toolbar is hidden while it has no focus, and tvOS
-    /// will not give focus to something fully transparent, so it is shown
-    /// first and takes focus a moment later.
+    /// A toolbar that is away takes no focus, so it is brought back first
+    /// and takes focus a moment later. In the Grid it is away while it has
+    /// no focus. In the Gallery it is away while the tide moves, and the
+    /// press that calls it stops the tide, as any press does (spec 06).
     private func callToolbar(_ stop: ToolbarFocus? = nil) {
-        guard layout == .grid, !toolbarIsShown else {
+        guard !toolbarIsShown else {
             toolbarFocus = stop ?? lastToolbarStop
             return
         }
         toolbarCalled = true
+        tideEngaged = false
         Task { @MainActor in
             try? await Task.sleep(for: .milliseconds(120))
             toolbarFocus = stop ?? lastToolbarStop
